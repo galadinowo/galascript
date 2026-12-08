@@ -259,6 +259,7 @@
     "gs.target-enemy": "an enemy",
     "gs.target-all": "anything",
     
+    "gs.target-player": "a player",
     "gs.target-hand": "a card in hand",
     "gs.target-hand-monster": "a monster in hand",
     "gs.target-slot": "any slot",
