@@ -236,7 +236,6 @@ const checkCreateCard = setInterval(() => {
                     name = $.i18n('card-name-' + card.fixedId, loopNames?.value() && cardLoop > 0 ? cardLoop + 1 : 1);
                     var cardSkin = card.image.replaceAll(" Open", "").replace(/(\S)\d+$/, "$1") !== card.baseImage;
                     var imageSludged = cardImages.includes(card.image) && cardSkin;
-                    console.log(imageSludged)
                     if (cardSkinNames?.value() && cardSkin && !imageSludged) {
                         name = card.image.replaceAll("_", " ").replaceAll(" Full", "").replaceAll(" FULL", "").replaceAll("C1225", "1225")
                     }
@@ -494,7 +493,8 @@ const checkCreateCard = setInterval(() => {
                 return htmlCard;
             }
         }
-    } window.createCard = newCreateCard
+        window.createCard = newCreateCard
+    }
 });
 
 function findStatus(card, statusName) {
@@ -3758,9 +3758,11 @@ function refreshCards(collection) {
     $('.card').each(function() {
         const $el = $(this);
         const card = JSON.parse($el.find('.cardObject').html());
+        plugin.events.emit("pre:func:appendCard", card)
         window.createCard(card, $el)
         window.setInfoPowers($el, card)
         window.updateCardVisual($el, card)
+        plugin.events.emit("func:appendCard", card, $(`#${card.id}`))
     });
 }
 
